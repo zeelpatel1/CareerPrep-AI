@@ -6,10 +6,10 @@ export default function AuthRoute({ requireAuth = true, children }) {
 
   if (loading) {
     return (
-      <main className="auth-shell">
-        <div className="auth-card loading-card">
+      <main className="center-screen">
+        <div className="loading-box">
           <div className="spinner" aria-label="Loading" />
-          <p className="muted-text">Checking session...</p>
+          <span>Checking session...</span>
         </div>
       </main>
     )

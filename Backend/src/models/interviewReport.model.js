@@ -3,15 +3,15 @@ const mongoose = require('mongoose')
 const technicalQuestionsSchema = new mongoose.Schema({
     question: {
         type: String,
-        require: [true, "Technical question is required"]
+        required: [true, "Technical question is required"]
     },
     intention: {
         type: String,
-        require: [true, "Intention is required"]
+        required: [true, "Intention is required"]
     },
     answer: {
         type: String,
-        require: [true, "Answer is required"]
+        required: [true, "Answer is required"]
     }
 }, {
     _id: false
@@ -20,15 +20,15 @@ const technicalQuestionsSchema = new mongoose.Schema({
 const behavioralQuestionSchema = new mongoose.Schema({
     question: {
         type: String,
-        require: [true, "Technical question is required"]
+        required: [true, "Behavioral question is required"]
     },
     intention: {
         type: String,
-        require: [true, "Intention is required"]
+        required: [true, "Intention is required"]
     },
     answer: {
         type: String,
-        require: [true, "Answer is required"]
+        required: [true, "Answer is required"]
     }
 }, {
     _id: false
@@ -37,7 +37,7 @@ const behavioralQuestionSchema = new mongoose.Schema({
 const skillGapSchema = new mongoose.Schema({
     skills: {
         type: String,
-        require: [true, "skills are required"]
+        required: [true, "skills are required"]
     },
     severity: {
         type: String,
@@ -61,12 +61,14 @@ const preparationPlanSchema = new mongoose.Schema({
         type: String,
         required: [true, "Task is required"]
     }]
+}, {
+    _id: false
 })
 
 const interviewReportSchema = new mongoose.Schema({
     jobDescription: {
         type: String,
-        require: [true, "Job description is required"]
+        required: [true, "Job description is required"]
     },
     resume: {
         type: String
@@ -82,7 +84,12 @@ const interviewReportSchema = new mongoose.Schema({
     technicalQuestions: [technicalQuestionsSchema],
     behavioralQuestions: [behavioralQuestionSchema],
     skillGaps: [skillGapSchema],
-    preparationPlan: [preparationPlanSchema]
+    preparationPlan: [preparationPlanSchema],
+    user: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "users",
+        required: [true, "User is required"]
+    }
 }, {
     timestamps: true
 })
