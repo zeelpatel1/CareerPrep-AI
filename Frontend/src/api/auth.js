@@ -1,3 +1,5 @@
+import { clearStoredToken, getAuthHeaders, setStoredToken } from './token'
+
 const API_BASE_URL = `${import.meta.env.VITE_API_URL || ''}/api/auth`
 
 async function request(path, options = {}) {
@@ -5,6 +7,7 @@ async function request(path, options = {}) {
     credentials: 'include',
     headers: {
       'Content-Type': 'application/json',
+      ...getAuthHeaders(),
       ...(options.headers || {})
     },
     ...options
@@ -19,33 +22,46 @@ async function request(path, options = {}) {
   return data
 }
 
-export function registerUser({ username, email, password }) {
-  return request('/register', {
+export async function registerUser({ username, email, password }) {
+  const data = await request('/register', {
     method: 'POST',
     body: JSON.stringify({ username, email, password })
   })
+  setStoredToken(data.token)
+  return data
 }
 
-export function loginUser({ identifier, password }) {
+export async function loginUser({ identifier, password }) {
   const trimmed = identifier.trim()
   const payload = trimmed.includes('@')
     ? { email: trimmed, password }
     : { username: trimmed, password }
 
-  return request('/login', {
+  const data = await request('/login', {
     method: 'POST',
     body: JSON.stringify(payload)
   })
+  setStoredToken(data.token)
+  return data
 }
 
-export function logoutUser() {
-  return request('/logout', {
-    method: 'POST'
-  })
+export async function logoutUser() {
+  try {
+    return await request('/logout', {
+      method: 'POST'
+    })
+  } finally {
+    clearStoredToken()
+  }
 }
 
-export function getCurrentUser() {
-  return request('/me', {
-    method: 'GET'
-  })
+export async function getCurrentUser() {
+  try {
+    return await request('/me', {
+      method: 'GET'
+    })
+  } catch (error) {
+    clearStoredToken()
+    throw error
+  }
 }

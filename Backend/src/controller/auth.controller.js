@@ -8,10 +8,11 @@ const TOKEN_MAX_AGE_MS = 24 * 60 * 60 * 1000
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 function getCookieOptions() {
+    const isCrossSiteHttps = process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL)
     return {
         httpOnly: true,
-        sameSite: 'lax',
-        secure: process.env.NODE_ENV === 'production',
+        sameSite: isCrossSiteHttps ? 'none' : 'lax',
+        secure: isCrossSiteHttps,
         maxAge: TOKEN_MAX_AGE_MS
     }
 }

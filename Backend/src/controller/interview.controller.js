@@ -1,10 +1,25 @@
 const mongoose = require('mongoose')
-const { PDFParse } = require('pdf-parse')
 const generateInterviewReport = require('../services/ai.service')
 const interviewReportModel = require('../models/interviewReport.model')
 
+function getPDFParse() {
+    if (typeof globalThis.DOMMatrix === 'undefined') {
+        globalThis.DOMMatrix = class DOMMatrix {
+            constructor(init) {
+                const values = Array.isArray(init) && init.length >= 6
+                    ? init.slice(0, 6)
+                    : [1, 0, 0, 1, 0, 0]
+                    ;[this.a, this.b, this.c, this.d, this.e, this.f] = values
+            }
+        }
+    }
+    const { PDFParse } = require('pdf-parse')
+    return PDFParse
+}
+
 async function extractResumeText(req) {
     if (req.file && req.file.buffer) {
+        const PDFParse = getPDFParse()
         const parser = new PDFParse({ data: req.file.buffer })
         try {
             const parsed = await parser.getText()

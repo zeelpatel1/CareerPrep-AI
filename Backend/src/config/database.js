@@ -1,13 +1,27 @@
 const mongoose = require('mongoose')
 
-async function connectDB() {
-    try {
-        await mongoose.connect(process.env.MONGO_URL)
+let cachedPromise = null
 
-        console.log('Connected to Mongo')
-    } catch (error) {
-        console.log(error)
+async function connectDB() {
+    if (mongoose.connection.readyState === 1) {
+        return mongoose.connection
     }
+
+    if (!process.env.MONGO_URL) {
+        throw new Error('MONGO_URL is not configured')
+    }
+
+    if (!cachedPromise) {
+        cachedPromise = mongoose.connect(process.env.MONGO_URL).then((conn) => {
+            console.log('Connected to Mongo')
+            return conn
+        }).catch((error) => {
+            cachedPromise = null
+            throw error
+        })
+    }
+
+    return cachedPromise
 }
 
 module.exports = connectDB

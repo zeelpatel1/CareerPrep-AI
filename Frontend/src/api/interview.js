@@ -1,3 +1,5 @@
+import { getAuthHeaders } from './token'
+
 const INTERVIEW_BASE_URL = `${import.meta.env.VITE_API_URL || ''}/api/interview`
 
 async function parseResponse(response) {
@@ -20,6 +22,9 @@ export async function generateInterviewReport({ resumeFile, resumeText, selfDesc
     const response = await fetch(INTERVIEW_BASE_URL, {
       method: 'POST',
       credentials: 'include',
+      headers: {
+        ...getAuthHeaders()
+      },
       body: formData
     })
 
@@ -30,7 +35,8 @@ export async function generateInterviewReport({ resumeFile, resumeText, selfDesc
     method: 'POST',
     credentials: 'include',
     headers: {
-      'Content-Type': 'application/json'
+      'Content-Type': 'application/json',
+      ...getAuthHeaders()
     },
     body: JSON.stringify({
       resume: resumeText || '',
@@ -45,7 +51,10 @@ export async function generateInterviewReport({ resumeFile, resumeText, selfDesc
 export async function fetchInterviewReports() {
   const response = await fetch(INTERVIEW_BASE_URL, {
     method: 'GET',
-    credentials: 'include'
+    credentials: 'include',
+    headers: {
+      ...getAuthHeaders()
+    }
   })
   return parseResponse(response)
 }
@@ -53,7 +62,10 @@ export async function fetchInterviewReports() {
 export async function fetchInterviewReportById(interviewId) {
   const response = await fetch(`${INTERVIEW_BASE_URL}/${interviewId}`, {
     method: 'GET',
-    credentials: 'include'
+    credentials: 'include',
+    headers: {
+      ...getAuthHeaders()
+    }
   })
   return parseResponse(response)
 }
@@ -61,7 +73,10 @@ export async function fetchInterviewReportById(interviewId) {
 export async function deleteInterviewReport(interviewId) {
   const response = await fetch(`${INTERVIEW_BASE_URL}/${interviewId}`, {
     method: 'DELETE',
-    credentials: 'include'
+    credentials: 'include',
+    headers: {
+      ...getAuthHeaders()
+    }
   })
   return parseResponse(response)
 }
