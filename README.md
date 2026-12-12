@@ -169,7 +169,7 @@ Make sure you have installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/zeelpatel1/Interview.git
+git clone https://github.com/zeelpatel1/CareerPrep-AI.git
 ```
 
 Navigate to the project directory:
